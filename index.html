@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description"
+    content="Thoughtful tech accessories for wherever life takes you. Shop cases, audio, charging and more at goodday.">
+  <title>goodday — little things, better days</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#f7f6f2",
+            ink: "#20231f",
+            moss: "#68775d",
+            lime: "#d8f36a",
+            peach: "#f4d8c8"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 16px 42px rgba(32, 35, 31, .08)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand {
+      font-family: "Manrope", sans-serif;
+    }
+
+    .product-image {
+      transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.055);
+    }
+
+    .filter-chip.active {
+      background: #20231f;
+      color: white;
+      border-color: #20231f;
+    }
+
+    .toast-in {
+      animation: toast-in .25s ease-out both;
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .hero-image {
+      object-position: center 45%;
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink antialiased">
+  <div class="bg-ink px-4 py-2 text-center text-[11px] font-medium tracking-[.14em] text-white sm:text-xs">
+    A LITTLE SOMETHING EXTRA — FREE SHIPPING ON ORDERS $50 AND UP
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-black/[.06] bg-paper/95 backdrop-blur-md">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="#" class="brand text-[25px] font-extrabold tracking-[-.08em]" aria-label="goodday home">goodday<span
+          class="text-moss">.</span></a>
+      <nav id="desktop-nav" class="hidden items-center gap-8 text-[13px] font-medium text-ink/70 md:flex"
+        aria-label="Main navigation">
+        <a class="transition hover:text-ink" href="#shop">Shop all</a>
+        <a class="transition hover:text-ink" href="#shop" data-nav-category="Cases">Cases</a>
+        <a class="transition hover:text-ink" href="#shop" data-nav-category="Audio">Audio</a>
+        <a class="transition hover:text-ink" href="#story">Our little story</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="search-toggle" class="grid h-10 w-10 place-items-center rounded-full transition hover:bg-black/5"
+          aria-label="Search products">
+          <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 4.2 4.2" />
+          </svg>
+        </button>
+        <button id="cart-button"
+          class="relative grid h-10 w-10 place-items-center rounded-full transition hover:bg-black/5"
+          aria-label="Shopping bag">
+          <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 8h14l1 12H4L5 8Z" />
+            <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+          </svg>
+          <span id="cart-count"
+            class="absolute right-0 top-0 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-lime px-1 text-[9px] font-bold">0</span>
+        </button>
+        <button id="menu-toggle" class="ml-1 grid h-10 w-10 place-items-center rounded-full hover:bg-black/5 md:hidden"
+          aria-label="Open menu" aria-expanded="false">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="search-panel" class="hidden border-t border-black/[.06] px-5 py-3">
+      <label class="mx-auto flex max-w-7xl items-center gap-3">
+        <svg class="h-5 w-5 shrink-0 text-ink/50" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7">
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 4.2 4.2" />
+        </svg>
+        <input id="search-input" class="w-full bg-transparent py-2 text-sm outline-none placeholder:text-ink/40"
+          type="search" placeholder="Find your new favorite thing..." aria-label="Search products">
+        <button id="search-close" class="text-xs text-ink/50 hover:text-ink">Close</button>
+      </label>
+    </div>
+    <nav id="mobile-nav" class="hidden border-t border-black/[.06] bg-paper px-5 py-4 md:hidden"
+      aria-label="Mobile navigation">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 text-sm">
+        <a href="#shop">Shop all</a><a href="#shop" data-nav-category="Cases">Cases</a><a href="#shop"
+          data-nav-category="Audio">Audio</a><a href="#story">Our little story</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mx-auto max-w-7xl px-5 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-8">
+      <div
+        class="relative isolate min-h-[510px] overflow-hidden rounded-[26px] bg-[#dfe5d6] sm:min-h-[590px] sm:rounded-[34px]">
+        <img class="hero-image absolute inset-0 -z-20 h-full w-full object-cover"
+          src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=2000&q=85"
+          alt="A collection of everyday phone and tech accessories">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#f3eee4]/95 via-[#f3eee4]/75 to-[#f3eee4]/5"></div>
+        <div
+          class="flex min-h-[510px] max-w-[650px] flex-col items-start justify-center px-7 py-14 sm:min-h-[590px] sm:px-14 lg:px-[72px]">
+          <span
+            class="mb-6 inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-ink/70 backdrop-blur-sm sm:text-[11px]"><span
+              class="h-2 w-2 rounded-full bg-moss"></span> Your everyday, upgraded</span>
+          <h1
+            class="max-w-[570px] text-[47px] font-semibold leading-[1.04] tracking-[-.065em] sm:text-[68px] lg:text-[76px]">
+            Little things.<br>Better <span class="text-moss">days.</span></h1>
+          <p class="mt-5 max-w-[390px] text-sm leading-6 text-ink/70 sm:text-base sm:leading-7">Thoughtful accessories
+            for all the things you do, and all the places you go.</p>
+          <a href="#shop"
+            class="mt-8 inline-flex items-center gap-4 rounded-full bg-ink px-6 py-[15px] text-[13px] font-semibold text-white transition hover:bg-moss">Find
+            your new favorite <span aria-hidden="true">↗</span></a>
+          <div class="mt-10 flex items-center gap-3 text-[11px] font-medium text-ink/65">
+            <div class="flex -space-x-2"><img class="h-7 w-7 rounded-full border-2 border-[#f3eee4] object-cover"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=75"
+                alt=""><img class="h-7 w-7 rounded-full border-2 border-[#f3eee4] object-cover"
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=75"
+                alt=""><img class="h-7 w-7 rounded-full border-2 border-[#f3eee4] object-cover"
+                src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=80&q=75"
+                alt=""></div><span>Loved by 12,000+ happy humans</span>
+          </div>
+        </div>
+        <div
+          class="absolute bottom-5 right-5 hidden rounded-full border border-white/60 bg-white/35 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.14em] text-ink/70 backdrop-blur-md sm:block">
+          Good things for your everyday</div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20" id="shop">
+      <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <p class="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-moss">A few little favorites</p>
+          <h2 class="text-[32px] font-semibold tracking-[-.06em] sm:text-[42px]">Good things, right this way.</h2>
+        </div>
+        <a href="#products"
+          class="w-fit text-xs font-semibold underline decoration-black/25 underline-offset-4 transition hover:decoration-ink">Shop
+          all the good stuff&nbsp; ↗</a>
+      </div>
+      <div class="mt-7 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter products by category">
+        <button
+          class="filter-chip active shrink-0 rounded-full border border-black/10 px-4 py-2 text-xs font-medium transition"
+          data-category="All">Everything</button>
+        <button
+          class="filter-chip shrink-0 rounded-full border border-black/10 px-4 py-2 text-xs font-medium transition hover:border-black/40"
+          data-category="Cases">Cases</button>
+        <button
+          class="filter-chip shrink-0 rounded-full border border-black/10 px-4 py-2 text-xs font-medium transition hover:border-black/40"
+          data-category="Audio">Audio</button>
+        <button
+          class="filter-chip shrink-0 rounded-full border border-black/10 px-4 py-2 text-xs font-medium transition hover:border-black/40"
+          data-category="Charging">Charging</button>
+        <button
+          class="filter-chip shrink-0 rounded-full border border-black/10 px-4 py-2 text-xs font-medium transition hover:border-black/40"
+          data-category="Everyday">Everyday</button>
+      </div>
+      <div id="products"
+        class="mt-5 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4"></div>
+      <p id="no-results" class="hidden py-16 text-center text-sm text-ink/60">No little favorites found. Try another
+        search.</p>
+      <div id="store-error" class="hidden mt-5 rounded-2xl bg-[#f4d8c8] px-5 py-4 text-sm" role="alert">
+        <p id="store-error-message">The store could not connect to its backend.</p>
+        <button id="retry-store" class="mt-2 text-xs font-semibold underline underline-offset-4">Try again</button>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20">
+      <div class="grid overflow-hidden rounded-[26px] bg-[#e7e9df] md:grid-cols-2 sm:rounded-[34px]">
+        <div class="flex flex-col justify-center px-7 py-12 sm:px-12 sm:py-16 lg:px-16">
+          <p class="mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-moss">Small swaps, better habits</p>
+          <h2 class="max-w-md text-[34px] font-semibold leading-[1.1] tracking-[-.06em] sm:text-[46px]">Good for
+            your<br>pocket. <span class="text-moss">Kinder to earth.</span></h2>
+          <p class="mt-5 max-w-sm text-sm leading-6 text-ink/65">Better materials, less packaging, and pieces made to
+            stick around. Because feeling good should do a little good, too.</p>
+          <a href="#story"
+            class="mt-7 inline-flex items-center gap-3 text-xs font-semibold underline decoration-black/25 underline-offset-4 hover:decoration-ink">A
+            little more about us <span>↗</span></a>
+        </div>
+        <div class="relative min-h-[270px] overflow-hidden md:min-h-[390px]">
+          <img class="absolute inset-0 h-full w-full object-cover"
+            src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=85"
+            alt="Reusable everyday essentials with a thoughtful, minimal design" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
+      <div
+        class="relative overflow-hidden rounded-[26px] bg-[#e9d7c8] px-6 py-12 text-center sm:rounded-[34px] sm:px-10 sm:py-16">
+        <div class="absolute -left-16 -top-20 h-56 w-56 rounded-full bg-white/20 blur-2xl"></div>
+        <p class="relative mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-ink/55">A good thing in your inbox
+        </p>
+        <h2 class="relative text-[32px] font-semibold tracking-[-.06em] sm:text-[42px]">A little joy, delivered.</h2>
+        <p class="relative mx-auto mt-3 max-w-md text-sm leading-6 text-ink/65">Fresh finds, feel-good stories, and 10%
+          off your first order. No weird stuff, promise.</p>
+        <form id="newsletter-form" class="relative mx-auto mt-7 flex max-w-md flex-col gap-2 sm:flex-row">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input id="newsletter-email" type="email" required placeholder="Your email address"
+            class="min-w-0 flex-1 rounded-full border border-black/10 bg-white/65 px-5 py-3.5 text-sm outline-none placeholder:text-ink/40 focus:border-ink/40">
+          <button type="submit"
+            class="rounded-full bg-ink px-6 py-3.5 text-xs font-semibold text-white transition hover:bg-moss">Count me
+            in&nbsp; ↗</button>
+        </form>
+        <p id="newsletter-message" class="relative mt-3 min-h-4 text-xs text-ink/70" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-black/[.07]">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <a href="#" class="brand text-xl font-extrabold tracking-[-.08em] text-ink">goodday<span
+          class="text-moss">.</span></a>
+      <p>Made for everyday. Made with a little more care.</p>
+      <p>© <span id="year"></span> goodday studio</p>
+    </div>
+  </footer>
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-ink/35 backdrop-blur-[2px]" aria-hidden="true"></div>
+  <aside id="cart-drawer"
+    class="fixed inset-y-0 right-0 z-[60] flex w-full max-w-md translate-x-full flex-col bg-paper shadow-2xl transition-transform duration-300"
+    role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="flex items-center justify-between border-b border-black/[.07] px-5 py-5 sm:px-7">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[.18em] text-moss">Your little finds</p>
+        <h2 id="cart-title" class="mt-1 text-2xl font-semibold tracking-[-.05em]">Your bag <span id="drawer-count"
+            class="text-base font-medium text-ink/45">(0)</span></h2>
+      </div>
+      <button id="cart-close" class="grid h-10 w-10 place-items-center rounded-full hover:bg-black/5"
+        aria-label="Close shopping bag"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg></button>
+    </div>
+    <div id="cart-items" class="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-7"></div>
+    <div id="cart-summary" class="border-t border-black/[.07] px-5 pb-6 pt-4 sm:px-7">
+      <div class="mb-3 flex justify-between text-sm"><span class="text-ink/60">Subtotal</span><span id="cart-subtotal"
+          class="font-semibold">$0</span></div>
+      <div class="mb-4 flex justify-between text-sm"><span class="text-ink/60">Shipping</span><span id="cart-shipping"
+          class="font-medium">$0</span></div>
+      <button id="checkout-button"
+        class="w-full rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:bg-moss disabled:cursor-not-allowed disabled:opacity-40">Continue
+        to checkout&nbsp; ↗</button>
+      <p class="mt-3 text-center text-[10px] leading-5 text-ink/50">Demo checkout only — no payment will be collected.
+      </p>
+    </div>
+  </aside>
+
+  <div id="checkout-overlay"
+    class="fixed inset-0 z-[70] hidden flex items-center justify-center overflow-y-auto bg-ink/45 p-4 backdrop-blur-[2px]"
+    aria-hidden="true">
+    <section class="my-auto w-full max-w-lg rounded-[24px] bg-paper p-6 shadow-2xl sm:p-8" role="dialog"
+      aria-modal="true" aria-labelledby="checkout-title">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[.18em] text-moss">Almost yours</p>
+          <h2 id="checkout-title" class="mt-1 text-2xl font-semibold tracking-[-.05em]">Delivery details</h2>
+        </div>
+        <button id="checkout-close" class="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-black/5"
+          aria-label="Close checkout"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg></button>
+      </div>
+      <form id="checkout-form" class="mt-6 space-y-4">
+        <div><label for="checkout-name" class="mb-1.5 block text-xs font-medium">Full name</label><input
+            id="checkout-name" name="name" autocomplete="name" required
+            class="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-moss">
+        </div>
+        <div><label for="checkout-email" class="mb-1.5 block text-xs font-medium">Email address</label><input
+            id="checkout-email" name="email" type="email" autocomplete="email" required
+            class="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-moss">
+        </div>
+        <div><label for="checkout-address" class="mb-1.5 block text-xs font-medium">Street address</label><input
+            id="checkout-address" name="address" autocomplete="street-address" required
+            class="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-moss">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label for="checkout-city" class="mb-1.5 block text-xs font-medium">City</label><input id="checkout-city"
+              name="city" autocomplete="address-level2" required
+              class="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-moss">
+          </div>
+          <div><label for="checkout-postcode" class="mb-1.5 block text-xs font-medium">Postal code</label><input
+              id="checkout-postcode" name="postcode" autocomplete="postal-code" required
+              class="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-moss">
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#e7e9df] px-4 py-3 text-xs leading-5 text-ink/65">This is a demo order. It will be
+          saved in this browser only; no payment or real shipment is created.</div>
+        <button type="submit"
+          class="w-full rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:bg-moss">Place
+          demo order&nbsp; ↗</button>
+      </form>
+      <div id="order-confirmation" class="hidden py-8 text-center">
+        <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-lime text-2xl">✓</div>
+        <h3 class="mt-5 text-2xl font-semibold tracking-[-.05em]">That's a good choice!</h3>
+        <p id="order-message" class="mx-auto mt-2 max-w-sm text-sm leading-6 text-ink/60"></p>
+        <p id="order-reference" class="mt-4 text-xs font-semibold tracking-[.1em] text-moss"></p>
+        <button id="order-done"
+          class="mt-7 w-full rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:bg-moss">Keep
+          browsing</button>
+      </div>
+    </section>
+  </div>
+  <div id="toast"
+    class="fixed bottom-5 left-1/2 z-[80] hidden -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-xs font-medium text-white shadow-soft"
+    role="status" aria-live="polite"></div>
+
+  <script>
+    let products = [];
+    let activeCategory = "All";
+    let searchTerm = "";
+    let cart = [];
+    let toastTimer;
+
+    const productGrid = document.getElementById("products");
+    const noResults = document.getElementById("no-results");
+    const money = amount => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
+
+    async function apiRequest(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...options.headers }
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
+      return result;
+    }
+
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("goodday-cart") || "[]");
+        if (!Array.isArray(saved)) throw new TypeError("Saved cart must be a list.");
+        return saved.reduce((items, entry) => {
+          const product = products.find(item => item.id === Number(entry.id));
+          const quantity = Number(entry.quantity);
+          if (product && Number.isInteger(quantity) && quantity > 0) items.push({ product, quantity });
+          return items;
+        }, []);
+      } catch (error) {
+        console.error("Could not restore the saved shopping bag.", error);
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("goodday-cart", JSON.stringify(cart.map(item => ({ id: item.product.id, quantity: item.quantity }))));
+      } catch (error) {
+        console.error("Could not save the shopping bag in this browser.", error);
+        showToast("Your bag couldn't be saved on this device.");
+      }
+    }
+
+    function cartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      const shipping = subtotal === 0 || subtotal >= 50 ? 0 : 5;
+      return { subtotal, shipping, total: subtotal + shipping, count: cart.reduce((sum, item) => sum + item.quantity, 0) };
+    }
+
+    function renderCart() {
+      const { subtotal, shipping, count } = cartTotals();
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("drawer-count").textContent = `(${count})`;
+      document.getElementById("cart-subtotal").textContent = money(subtotal);
+      document.getElementById("cart-shipping").textContent = shipping ? money(shipping) : "Free";
+      document.getElementById("checkout-button").disabled = count === 0;
+      document.getElementById("cart-items").innerHTML = cart.length ? cart.map(({ product, quantity }) => `
+        <article class="flex gap-4 border-b border-black/[.07] py-4">
+          <img src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=180&q=75" alt="${product.name}" class="h-24 w-20 shrink-0 rounded-xl bg-[#e8e6e0] object-cover">
+          <div class="flex min-w-0 flex-1 flex-col justify-between py-0.5">
+            <div class="flex items-start justify-between gap-2"><div class="min-w-0"><h3 class="truncate text-sm font-semibold">${product.name}</h3><p class="mt-1 text-xs text-ink/50">${product.color}</p></div><span class="shrink-0 text-sm font-semibold">${money(product.price * quantity)}</span></div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center rounded-full border border-black/10">
+                <button class="cart-action grid h-8 w-8 place-items-center text-sm disabled:opacity-30" data-action="decrease" data-product-id="${product.id}" aria-label="Decrease ${product.name} quantity" ${quantity === 1 ? "disabled" : ""}>−</button>
+                <span class="min-w-6 text-center text-xs">${quantity}</span>
+                <button class="cart-action grid h-8 w-8 place-items-center text-sm" data-action="increase" data-product-id="${product.id}" aria-label="Increase ${product.name} quantity">+</button>
+              </div>
+              <button class="cart-action text-[11px] text-ink/45 underline underline-offset-2 hover:text-ink" data-action="remove" data-product-id="${product.id}">Remove</button>
+            </div>
+          </div>
+        </article>`).join("") : `
+        <div class="flex h-full flex-col items-center justify-center py-16 text-center">
+          <div class="grid h-14 w-14 place-items-center rounded-full bg-[#e7e9df]"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div>
+          <h3 class="mt-4 text-lg font-semibold">Your bag is taking a break.</h3>
+          <p class="mt-1 text-sm text-ink/55">Let's find something to make your day.</p>
+          <button id="empty-cart-shop" class="mt-5 rounded-full bg-ink px-5 py-3 text-xs font-semibold text-white hover:bg-moss">Go find a favorite</button>
+        </div>`;
+    }
+
+    function setOverlayState(overlay, isOpen) {
+      overlay.classList.toggle("hidden", !isOpen);
+      overlay.setAttribute("aria-hidden", String(!isOpen));
+      document.body.classList.toggle("overflow-hidden", isOpen);
+    }
+
+    function openCart() {
+      renderCart();
+      const drawer = document.getElementById("cart-drawer");
+      document.getElementById("cart-overlay").classList.remove("hidden");
+      drawer.classList.remove("translate-x-full");
+      drawer.setAttribute("aria-hidden", "false");
+      document.getElementById("cart-button").setAttribute("aria-expanded", "true");
+      document.body.classList.add("overflow-hidden");
+      document.getElementById("cart-close").focus();
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById("cart-drawer");
+      document.getElementById("cart-overlay").classList.add("hidden");
+      drawer.classList.add("translate-x-full");
+      drawer.setAttribute("aria-hidden", "true");
+      document.getElementById("cart-button").setAttribute("aria-expanded", "false");
+      if (document.getElementById("checkout-overlay").classList.contains("hidden")) document.body.classList.remove("overflow-hidden");
+    }
+
+    function renderProducts() {
+      const visible = products.filter(product => {
+        const categoryMatches = activeCategory === "All" || product.category === activeCategory;
+        const query = searchTerm.trim().toLowerCase();
+        const searchMatches = !query || `${product.name} ${product.category} ${product.color}`.toLowerCase().includes(query);
+        return categoryMatches && searchMatches;
+      });
+
+      productGrid.innerHTML = visible.map(product => `
+        <article class="product-card group min-w-0">
+          <div class="relative aspect-[.88] overflow-hidden rounded-[18px] bg-[#e8e6e0] sm:rounded-[22px]">
+            <img class="product-image h-full w-full object-cover" src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=700&q=80" alt="${product.name} in ${product.color}" loading="lazy">
+            ${product.badge ? `<span class="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1.5 text-[8px] font-bold tracking-[.12em] text-ink/75 backdrop-blur-sm sm:left-3 sm:top-3 sm:text-[9px]">${product.badge}</span>` : ""}
+            <button type="button" class="add-to-bag absolute bottom-2.5 right-2.5 grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-soft transition hover:scale-105 hover:bg-lime sm:bottom-3 sm:right-3" data-product-id="${product.id}" aria-label="Add ${product.name} to bag">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="flex items-start justify-between gap-2 px-0.5 pt-3">
+            <div class="min-w-0"><h3 class="truncate text-[12px] font-semibold sm:text-sm">${product.name}</h3><p class="mt-1 text-[11px] text-ink/50">${product.color} · ${product.category}</p></div>
+            <span class="shrink-0 text-xs font-semibold sm:text-sm">${money(product.price)}</span>
+          </div>
+        </article>`).join("");
+
+      noResults.classList.toggle("hidden", visible.length !== 0);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden", "toast-in");
+      void toast.offsetWidth;
+      toast.classList.add("toast-in");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    document.querySelectorAll(".filter-chip").forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        document.querySelectorAll(".filter-chip").forEach(chip => {
+          chip.classList.toggle("active", chip === button);
+        });
+        renderProducts();
+      });
+    });
+
+    productGrid.addEventListener("click", event => {
+      const button = event.target.closest(".add-to-bag");
+      if (!button) return;
+      const product = products.find(item => item.id === Number(button.dataset.productId));
+      if (!product) return;
+      const cartItem = cart.find(item => item.product.id === product.id);
+      if (cartItem) cartItem.quantity += 1;
+      else cart.push({ product, quantity: 1 });
+      saveCart();
+      renderCart();
+      showToast(`${product.name} added to your bag`);
+    });
+
+    document.getElementById("cart-button").addEventListener("click", openCart);
+    document.getElementById("cart-close").addEventListener("click", closeCart);
+    document.getElementById("cart-overlay").addEventListener("click", closeCart);
+    document.getElementById("cart-items").addEventListener("click", event => {
+      if (event.target.closest("#empty-cart-shop")) {
+        closeCart();
+        document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const button = event.target.closest(".cart-action");
+      if (!button) return;
+      const productId = Number(button.dataset.productId);
+      const itemIndex = cart.findIndex(item => item.product.id === productId);
+      if (itemIndex < 0) return;
+      if (button.dataset.action === "remove") cart.splice(itemIndex, 1);
+      if (button.dataset.action === "increase") cart[itemIndex].quantity += 1;
+      if (button.dataset.action === "decrease" && cart[itemIndex].quantity > 1) cart[itemIndex].quantity -= 1;
+      saveCart();
+      renderCart();
+    });
+
+    document.getElementById("checkout-button").addEventListener("click", () => {
+      if (cart.length === 0) return;
+      closeCart();
+      document.getElementById("checkout-form").classList.remove("hidden");
+      document.getElementById("order-confirmation").classList.add("hidden");
+      document.getElementById("checkout-title").textContent = "Delivery details";
+      setOverlayState(document.getElementById("checkout-overlay"), true);
+      document.getElementById("checkout-name").focus();
+    });
+    document.getElementById("checkout-close").addEventListener("click", () => setOverlayState(document.getElementById("checkout-overlay"), false));
+    document.getElementById("checkout-overlay").addEventListener("click", event => {
+      if (event.target.id === "checkout-overlay") setOverlayState(event.currentTarget, false);
+    });
+    document.getElementById("order-done").addEventListener("click", () => setOverlayState(document.getElementById("checkout-overlay"), false));
+    document.getElementById("checkout-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity() || cart.length === 0) return;
+      const formData = new FormData(form);
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      try {
+        const order = await apiRequest("/api/orders", {
+          method: "POST",
+          body: JSON.stringify({
+            customer: {
+              name: formData.get("name"),
+              email: formData.get("email"),
+              address: formData.get("address"),
+              city: formData.get("city"),
+              postcode: formData.get("postcode")
+            },
+            items: cart.map(item => ({ productId: item.product.id, quantity: item.quantity }))
+          })
+        });
+        cart = [];
+        saveCart();
+        renderCart();
+        form.classList.add("hidden");
+        document.getElementById("checkout-title").textContent = "Order confirmed";
+        document.getElementById("order-message").textContent = `Thanks, ${formData.get("name")}! Your demo order total is ${money(order.total)}. A confirmation would be sent to ${formData.get("email")}. No payment was taken.`;
+        document.getElementById("order-reference").textContent = order.reference;
+        document.getElementById("order-confirmation").classList.remove("hidden");
+        form.reset();
+      } catch (error) {
+        console.error("Could not place the order with the store backend.", error);
+        showToast(error.message || "We couldn't place your order. Please try again.");
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (!document.getElementById("checkout-overlay").classList.contains("hidden")) setOverlayState(document.getElementById("checkout-overlay"), false);
+      if (!document.getElementById("cart-drawer").classList.contains("translate-x-full")) closeCart();
+      if (!searchPanel.classList.contains("hidden")) searchPanel.classList.add("hidden");
+    });
+
+    const searchPanel = document.getElementById("search-panel");
+    document.getElementById("search-toggle").addEventListener("click", () => {
+      searchPanel.classList.toggle("hidden");
+      if (!searchPanel.classList.contains("hidden")) document.getElementById("search-input").focus();
+    });
+    document.getElementById("search-close").addEventListener("click", () => {
+      searchPanel.classList.add("hidden");
+      document.getElementById("search-input").value = "";
+      searchTerm = "";
+      renderProducts();
+    });
+    document.getElementById("search-input").addEventListener("input", event => {
+      searchTerm = event.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll("[data-nav-category]").forEach(link => {
+      link.addEventListener("click", () => {
+        activeCategory = link.dataset.navCategory;
+        document.querySelectorAll(".filter-chip").forEach(chip => {
+          chip.classList.toggle("active", chip.dataset.category === activeCategory);
+        });
+        renderProducts();
+        document.getElementById("mobile-nav").classList.add("hidden");
+        document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.querySelectorAll('a[href="#shop"]:not([data-nav-category]), a[href="#products"]').forEach(link => {
+      link.addEventListener("click", () => {
+        activeCategory = "All";
+        document.querySelectorAll(".filter-chip").forEach(chip => {
+          chip.classList.toggle("active", chip.dataset.category === "All");
+        });
+        renderProducts();
+        document.getElementById("mobile-nav").classList.add("hidden");
+        document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("menu-toggle").addEventListener("click", event => {
+      const nav = document.getElementById("mobile-nav");
+      const isOpening = nav.classList.contains("hidden");
+      nav.classList.toggle("hidden");
+      event.currentTarget.setAttribute("aria-expanded", String(isOpening));
+    });
+
+    document.getElementById("newsletter-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const email = document.getElementById("newsletter-email");
+      const message = document.getElementById("newsletter-message");
+      const address = email.value.trim().toLowerCase();
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      try {
+        const result = await apiRequest("/api/newsletter", {
+          method: "POST",
+          body: JSON.stringify({ email: address })
+        });
+        message.textContent = result.alreadySubscribed
+          ? `You're already on the list, ${address}.`
+          : `You're on the list! Keep an eye on ${address}.`;
+        form.reset();
+      } catch (error) {
+        console.error("Could not save the newsletter signup with the store backend.", error);
+        message.textContent = error.message || "We couldn't save your signup. Please try again.";
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("retry-store").addEventListener("click", () => initializeStore());
+
+    async function initializeStore() {
+      const errorPanel = document.getElementById("store-error");
+      errorPanel.classList.add("hidden");
+      try {
+        const strapiResult = await apiRequest("https://strapi-backend-production-216df7d9.up.railway.app/api/products?sort=id:asc&pagination");
+        const result = strapiResult.data.map((item, index) => ({
+          id: index + 1,
+          name: item.name,
+          category: item.category,
+          price: item.price,
+          color: item.color,
+          badge: item.badge || "",
+          image: item.image
+        }));
+        if (!Array.isArray(result)) throw new TypeError("The products endpoint returned an invalid response.");
+        products = result;
+        cart = loadCart();
+        renderProducts();
+        renderCart();
+      } catch (error) {
+        console.error("Could not load products from the store backend.", error);
+        document.getElementById("store-error-message").textContent = "The store could not connect to its backend. Start it with npm start, then try again.";
+        errorPanel.classList.remove("hidden");
+      }
+    }
+
+    initializeStore();
+  </script>
+</body>
+
+</html>
