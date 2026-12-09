@@ -388,7 +388,7 @@
 
     function loadCart() {
       try {
-        const saved = JSON.parse(localStorage.getItem("goodday-cart") || "[]");
+        const saved = JSON.parse(216df7d9Storage.getItem("goodday-cart") || "[]");
         if (!Array.isArray(saved)) throw new TypeError("Saved cart must be a list.");
         return saved.reduce((items, entry) => {
           const product = products.find(item => item.id === Number(entry.id));
@@ -691,7 +691,7 @@
       const errorPanel = document.getElementById("store-error");
       errorPanel.classList.add("hidden");
       try {
-        const strapiResult = await apiRequest("https://strapi-backend-production-216df7d9.up.railway.app/api/products?sort=id:asc&pagination");
+        const strapiResult = await apiRequest("https://strapi-backend-production-392f73da.up.railway.app/api/products?sort=id:asc&pagination");
         const result = strapiResult.data.map((item, index) => ({
           id: index + 1,
           name: item.name,

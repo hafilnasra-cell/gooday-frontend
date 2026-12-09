@@ -11,9 +11,9 @@ const DATABASE_PATH = process.env.DB_PATH
 const MAX_BODY_BYTES = 64 * 1024;
 const FREE_SHIPPING_THRESHOLD = 50;
 const SHIPPING_FEE = 5;
-const INITIAL_PRODUCTS = [p
+const INITIAL_PRODUCTS = [
   { id: 1, name: "The Everyday Case", category: "Cases", price: 28, color: "Sage", badge: "BESTSELLER", image: "photo-1511707171634-5f897ff02aa9" },
-  {  id: 2, name: "Cloud Nine Earbuds", category: "Audio", price: 54, color: "Cloud", badge: "A LITTLE NEW", image:"photo-1698244244114-b0eb90869056" },
+  { id: 2, name: "Cloud Nine Earbuds", category: "Audio", price: 54, color: "Cloud", badge: "A LITTLE NEW", image:"photo-1698244244114-b0eb90869056" },
   { id: 3, name: "Pocket Power Bank", category: "Charging", price: 36, color: "Butter", badge: "", image: "photo-1698244244114-b0eb90869056photo" },
   { id: 4, name: "Loop & Go Strap", category: "Everyday", price: 18, color: "Terracotta", badge: "", image: "photo-1606041011872-596597976b25" },
   { id: 5, name: "Soft Touch Case", category: "Cases", price: 32, color: "Oat", badge: "", image: "photo-1512499617640-c74ae3a7" },
@@ -215,13 +215,34 @@ async function handleRequest(request, response, db) {
   }
 
   if (request.method === "GET" && pathname === "/api/products") {
-    const products = db.prepare(`
-      SELECT id, name, category, price, color, badge, image
-      FROM products
-      WHERE active = 1
-      ORDER BY id
-    `).all();
-    return sendJson(response, 200, products);
+    const strapiUrl = (process.env.STRAPI_URL || "https://strapi-backend-production-392f73da.up.railway.app").replace(/\/$/, "");
+
+    try {
+      const strapiResponse = await fetch(`${strapiUrl}/api/products?pagination[pageSize]=100&sort=id:asc`);
+      if (!strapiResponse.ok) throw new Error(`Strapi responded ${strapiResponse.status}`);
+      const json = await strapiResponse.json();
+
+      const products = json.data.map((p) => ({
+        id: p.id,
+        name: p.name,
+        category: p.category,
+        price: p.price,
+        color: p.color,
+        badge: p.badge || "",
+        image: p.image,
+      }));
+
+      return sendJson(response, 200, products);
+    } catch (error) {
+      console.error("Strapi fetch failed, using local database:", error.message);
+      const products = db.prepare(`
+        SELECT id, name, category, price, color, badge, image
+        FROM products
+        WHERE active = 1
+        ORDER BY id
+      `).all();
+      return sendJson(response, 200, products);
+    }
   }
 
   if (request.method === "POST" && pathname === "/api/orders") {
